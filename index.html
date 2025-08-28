@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Piano - Play Beautiful Music</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-music"></i>
+                <span>Virtual Piano</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link active">Home</a></li>
+                <li><a href="#piano" class="nav-link">Piano</a></li>
+                <li><a href="#songs" class="nav-link">Songs</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="hero-content">
+                <h1 class="hero-title">Experience the Joy of Music</h1>
+                <p class="hero-subtitle">Play beautiful melodies on our virtual piano. Perfect for beginners and music enthusiasts alike.</p>
+                <button class="cta-button" onclick="scrollToPiano()">
+                    <i class="fas fa-play"></i>
+                    Start Playing
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-notes">
+                    <i class="fas fa-music note note-1"></i>
+                    <i class="fas fa-music note note-2"></i>
+                    <i class="fas fa-music note note-3"></i>
+                </div>
+            </div>
+        </section>
+
+        <section id="piano" class="piano-section">
+            <div class="container">
+                <h2 class="section-title">Virtual Piano</h2>
+                <p class="section-subtitle">Click on the keys or use your keyboard to play beautiful music</p>
+                
+                <div class="piano-controls">
+                    <div class="control-group">
+                        <label for="volume">Volume:</label>
+                        <input type="range" id="volume" min="0" max="100" value="70" class="volume-slider">
+                        <span id="volume-value">70%</span>
+                    </div>
+                    <div class="control-group">
+                        <label for="octave">Octave:</label>
+                        <select id="octave" class="octave-select">
+                            <option value="3">3</option>
+                            <option value="4" selected>4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                        </select>
+                    </div>
+                    <button id="metronome" class="metronome-btn">
+                        <i class="fas fa-clock"></i>
+                        Metronome
+                    </button>
+                </div>
+
+                <div class="piano-container">
+                    <div class="piano">
+                        <div class="piano-keys">
+                            <!-- White keys -->
+                            <div class="key white" data-note="C" data-key="a">
+                                <span class="key-label">A</span>
+                            </div>
+                            <div class="key black" data-note="C#" data-key="w">
+                                <span class="key-label">W</span>
+                            </div>
+                            <div class="key white" data-note="D" data-key="s">
+                                <span class="key-label">S</span>
+                            </div>
+                            <div class="key black" data-note="D#" data-key="e">
+                                <span class="key-label">E</span>
+                            </div>
+                            <div class="key white" data-note="E" data-key="d">
+                                <span class="key-label">D</span>
+                            </div>
+                            <div class="key white" data-note="F" data-key="f">
+                                <span class="key-label">F</span>
+                            </div>
+                            <div class="key black" data-note="F#" data-key="t">
+                                <span class="key-label">T</span>
+                            </div>
+                            <div class="key white" data-note="G" data-key="g">
+                                <span class="key-label">G</span>
+                            </div>
+                            <div class="key black" data-note="G#" data-key="y">
+                                <span class="key-label">Y</span>
+                            </div>
+                            <div class="key white" data-note="A" data-key="h">
+                                <span class="key-label">H</span>
+                            </div>
+                            <div class="key black" data-note="A#" data-key="u">
+                                <span class="key-label">U</span>
+                            </div>
+                            <div class="key white" data-note="B" data-key="j">
+                                <span class="key-label">J</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="piano-info">
+                    <div class="info-card">
+                        <i class="fas fa-keyboard"></i>
+                        <h3>Keyboard Controls</h3>
+                        <p>Use your computer keyboard to play the piano. The keys are mapped as shown on each piano key.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-mouse-pointer"></i>
+                        <h3>Mouse Controls</h3>
+                        <p>Click on any piano key to play it. Perfect for touch devices and easy interaction.</p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-sliders-h"></i>
+                        <h3>Customize</h3>
+                        <p>Adjust volume, change octaves, and use the metronome to enhance your playing experience.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="songs" class="songs-section">
+            <div class="container">
+                <h2 class="section-title">Popular Songs</h2>
+                <p class="section-subtitle">Learn to play these classic melodies</p>
+                
+                <div class="songs-grid">
+                    <div class="song-card" data-song="twinkle">
+                        <div class="song-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <h3>Twinkle Twinkle Little Star</h3>
+                        <p>A classic children's song perfect for beginners</p>
+                        <button class="play-song-btn" onclick="playSong('twinkle')">
+                            <i class="fas fa-play"></i>
+                            Play
+                        </button>
+                    </div>
+                    
+                    <div class="song-card" data-song="happy-birthday">
+                        <div class="song-icon">
+                            <i class="fas fa-birthday-cake"></i>
+                        </div>
+                        <h3>Happy Birthday</h3>
+                        <p>The most popular birthday song in the world</p>
+                        <button class="play-song-btn" onclick="playSong('happy-birthday')">
+                            <i class="fas fa-play"></i>
+                            Play
+                        </button>
+                    </div>
+                    
+                    <div class="song-card" data-song="fur-elise">
+                        <div class="song-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h3>Für Elise</h3>
+                        <p>Beethoven's famous piano piece (simplified)</p>
+                        <button class="play-song-btn" onclick="playSong('fur-elise')">
+                            <i class="fas fa-play"></i>
+                            Play
+                        </button>
+                    </div>
+                    
+                    <div class="song-card" data-song="ode-to-joy">
+                        <div class="song-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Ode to Joy</h3>
+                        <p>Beethoven's Symphony No. 9 theme</p>
+                        <button class="play-song-btn" onclick="playSong('ode-to-joy')">
+                            <i class="fas fa-play"></i>
+                            Play
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <div class="container">
+                <h2 class="section-title">About Virtual Piano</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Virtual Piano is an interactive web application that brings the joy of playing piano to your browser. Whether you're a complete beginner or an experienced musician, our virtual piano provides a realistic playing experience with beautiful sound quality.</p>
+                        
+                        <h3>Features:</h3>
+                        <ul>
+                            <li>Realistic piano sounds</li>
+                            <li>Keyboard and mouse controls</li>
+                            <li>Adjustable volume and octave settings</li>
+                            <li>Built-in metronome</li>
+                            <li>Pre-loaded popular songs</li>
+                            <li>Responsive design for all devices</li>
+                        </ul>
+                        
+                        <p>Start your musical journey today and discover the magic of creating beautiful melodies!</p>
+                    </div>
+                    <div class="about-visual">
+                        <div class="music-notes">
+                            <i class="fas fa-music"></i>
+                            <i class="fas fa-music"></i>
+                            <i class="fas fa-music"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Virtual Piano</h3>
+                    <p>Bringing music to everyone, everywhere.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#piano">Piano</a></li>
+                        <li><a href="#songs">Songs</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Virtual Piano. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
